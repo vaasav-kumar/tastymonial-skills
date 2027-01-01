@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tastymonials - iPhone reviews template</title>
+<style>
+  /* Template: an iPhone whose screen scrolls slowly through reviews in a loop.
+     Reviews live in reviews-data.js. The 1080 x 1920 stage scales to fit any window. */
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+  body {
+    background: linear-gradient(160deg, #eef3ea 0%, #dfe9da 55%, #cfdfca 100%);
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1080px; height: 1920px; margin: -960px 0 0 -540px;
+    transform-origin: center center;
+  }
+
+  .phone {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 760px; height: 1580px;
+    box-sizing: border-box; padding: 28px;
+    border-radius: 120px;
+    background: linear-gradient(145deg, #3a3a3e, #0c0c0d);
+    box-shadow: 0 50px 90px rgba(30, 50, 30, 0.30), inset 0 0 0 3px #2a2a2d;
+  }
+  .screen {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 92px; overflow: hidden;
+    background: #f7f5ef;
+    display: flex; flex-direction: column;
+  }
+  .island {
+    position: absolute; top: 26px; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 58px; border-radius: 30px; background: #000; z-index: 5;
+  }
+
+  .header {
+    flex: none; padding: 112px 56px 24px;
+    background: #f7f5ef; z-index: 4;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  }
+  .photos { display: flex; gap: 14px; margin-bottom: 20px; }
+  .photos img {
+    flex: 1; min-width: 0; height: 190px; object-fit: cover;
+    border-radius: 28px; background: #e4ece0;
+  }
+  .titlerow { display: flex; align-items: center; gap: 22px; }
+  .logo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: none; background: #e4ece0; }
+  .photos:empty, .logo[hidden] { display: none; }
+  .header h1 {
+    margin: 0; font-family: Georgia, "Times New Roman", serif;
+    font-size: 54px; line-height: 1.15; color: #2d3b2d;
+  }
+  .summary { margin-top: 14px; font-size: 30px; color: #5d6b5d; }
+  .summary .stars { color: #e0a800; letter-spacing: 3px; }
+
+  .viewport {
+    flex: 1; position: relative; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 60px, #000 calc(100% - 60px), transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 60px, #000 calc(100% - 60px), transparent 100%);
+  }
+  .track {
+    /* Two identical lists; moving by one list's height (-50%) loops seamlessly.
+       Duration is set from reviews-data.js (secondsPerReview x number of reviews). */
+    animation: scroll-up 96s linear infinite;
+    will-change: transform;
+  }
+  @keyframes scroll-up {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+  }
+  .list { padding: 12px 44px 0; }
+
+  .card {
+    background: #ffffff; border-radius: 36px;
+    padding: 36px 38px 34px; margin-bottom: 30px;
+    box-shadow: 0 8px 26px rgba(40, 60, 40, 0.09);
+  }
+  .card .stars { font-size: 38px; letter-spacing: 5px; color: #e0a800; line-height: 1; }
+  .quote { margin: 20px 0 0; font-size: 30px; line-height: 1.42; color: #1f2a1f; }
+  .meta { margin-top: 22px; font-size: 26px; color: #5d6b5d; }
+  .meta b { color: #2d3b2d; }
+  .tags { margin-top: 16px; }
+  .tag {
+    display: inline-block; margin: 0 10px 10px 0; padding: 6px 18px;
+    border-radius: 30px; background: #e4ece0; color: #2d5a3d; font-size: 22px;
+  }
+  @media (prefers-reduced-motion: reduce) { .track { animation-play-state: paused; } }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="phone">
+      <div class="screen">
+        <div class="island"></div>
+        <div class="header">
+          <div class="photos" id="photos"></div>
+          <div class="titlerow">
+            <img class="logo" id="logo" alt="" hidden referrerpolicy="no-referrer">
+            <div>
+              <h1 id="title"></h1>
+              <div class="summary"><span class="stars">★★★★★</span> <span id="summary"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="viewport">
+          <div class="track" id="track"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="reviews-data.js"></script>
+<script>
+  const cfg = window.TASTYMONIALS;
+  if (cfg && cfg.reviews) cfg.reviews = cfg.reviews.slice(0, 10); // at most 10 reviews
+  if (!cfg || !cfg.reviews || !cfg.reviews.length) {
+    document.body.textContent = "Add reviews to reviews-data.js";
+  } else {
+    document.getElementById("title").textContent = cfg.title || "What our customers say";
+    document.getElementById("summary").textContent =
+      (cfg.rating ? cfg.rating + " \u00B7 " : "") + "Google reviews";
+
+    const source = cfg.sourceLabel || "Google review";
+
+    // Header images (linked, not copied). Any image that fails to load is hidden.
+    const photosEl = document.getElementById("photos");
+    for (const url of (cfg.photos || [])) {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.referrerPolicy = "no-referrer";
+      img.onerror = function () { img.remove(); };
+      img.src = url;
+      photosEl.appendChild(img);
+    }
+    if (cfg.logo) {
+      const logo = document.getElementById("logo");
+      logo.onerror = function () { logo.hidden = true; };
+      logo.onload = function () { logo.hidden = false; };
+      logo.src = cfg.logo;
+    }
+
+    function buildList() {
+      const list = document.createElement("div");
+      list.className = "list";
+      for (const r of cfg.reviews) {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const stars = document.createElement("div");
+        stars.className = "stars";
+        stars.setAttribute("aria-label", r.stars + " out of 5 stars");
+        stars.textContent = "★".repeat(r.stars);
+        card.appendChild(stars);
+
+        const q = document.createElement("p");
+        q.className = "quote";
+        q.textContent = "\u201C" + r.text + "\u201D";
+        card.appendChild(q);
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const b = document.createElement("b");
+        b.textContent = r.name;
+        meta.appendChild(b);
+        meta.appendChild(document.createTextNode(" \u00B7 " + r.date + " \u00B7 " + source));
+        card.appendChild(meta);
+
+        if (r.tags && r.tags.length) {
+          const tags = document.createElement("div");
+          tags.className = "tags";
+          for (const t of r.tags) {
+            const chip = document.createElement("span");
+            chip.className = "tag";
+            chip.textContent = t;
+            tags.appendChild(chip);
+          }
+          card.appendChild(tags);
+        }
+        list.appendChild(card);
+      }
+      return list;
+    }
+
+    const track = document.getElementById("track");
+    track.appendChild(buildList());
+    track.appendChild(buildList());
+    track.style.animationDuration = (cfg.reviews.length * (cfg.secondsPerReview || 12)) + "s";
+  }
+
+  // Scale the 1080 x 1920 stage to fit the window.
+  function fit() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+    document.getElementById("stage").style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+</script>
+</body>
+</html>

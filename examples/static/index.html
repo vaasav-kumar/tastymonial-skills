@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What our guests say - Seasons Dine In</title>
+<style>
+  :root {
+    --bg: #fbf7f1;
+    --card: #ffffff;
+    --ink: #2a2118;
+    --muted: #6f6253;
+    --star: #e0a100;
+    --accent: #9a3b1e;
+    --chip-bg: #f3e6d8;
+    --chip-ink: #7a3215;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 64px 24px 72px; }
+  h1 {
+    margin: 0 0 8px; text-align: center;
+    font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 5vw, 44px); line-height: 1.15;
+  }
+  .sub { margin: 0 auto 44px; max-width: 560px; text-align: center; color: var(--muted); }
+
+  .grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 720px)  { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1040px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--card); border-radius: 18px; padding: 26px 26px 22px;
+    box-shadow: 0 6px 22px rgba(60, 35, 15, 0.08);
+  }
+  .stars { color: var(--star); font-size: 22px; letter-spacing: 3px; line-height: 1; }
+  blockquote { margin: 16px 0 0; font-size: 16px; flex: 1; }
+  blockquote::before { content: "\201C"; }
+  blockquote::after  { content: "\201D"; }
+  .who { margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .who b { color: var(--ink); }
+  .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    padding: 3px 12px; border-radius: 999px; font-size: 12.5px;
+    background: var(--chip-bg); color: var(--chip-ink);
+  }
+
+  .more { margin-top: 40px; text-align: center; }
+  .more a {
+    display: inline-block; padding: 12px 26px; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+  }
+  .more a:hover, .more a:focus-visible { filter: brightness(1.1); }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>What our guests say</h1>
+    <p class="sub">Real reviews from our guests on Google.</p>
+
+    <section class="grid" id="grid" aria-label="Guest testimonials"></section>
+
+    <p class="more">
+      <a href="https://share.google/238nflHTNINQ6kD1e" target="_blank" rel="noopener noreferrer">Read all reviews on Google</a>
+    </p>
+  </main>
+
+<script>
+  // Review text is copied word for word from reviews.json (Google reviews).
+  // Surrounding quotation marks are added by CSS, so they are not part of the text below.
+  const REVIEWS = [
+    { name: "Olga S.", stars: 5, date: "2 months ago", tags: ["Local Guide"],
+      text: "Ambience feels calm and warm. Food tastes good. We order parotta,PBM, shawarma, lappa. Everything tasted good" },
+    { name: "Golden B.", stars: 5, date: "Edited 6 months ago", tags: ["Dinner", "Local Guide"],
+      text: "Revisited this restaurant after a long gap of around 4 years. Enjoyed an excellent dinner with family. Food quality remains great. Servicing was very pleasing. Overall experience is memorable. Keep it up Seasons." },
+    { name: "Logeswaran T.", stars: 5, date: "a year ago", tags: ["Local Guide"],
+      text: "Fantastic dining experience! The food at this restaurant is always fresh, flavorful, and beautifully presented. The menu offers a great variety, from classic dishes to unique specialties. Service is attentive, and the atmosphere is warm and inviting. Highly recommend for anyone craving authentic multi cuisine!" },
+    { name: "Prathmesh B.", stars: 5, date: "2 years ago", tags: ["Dine in", "Lunch"],
+      text: "The fried rice at this restaurant is absolutely delicious! Every bite is bursting with flavor, perfectly seasoned, and cooked to perfection. The rice is fluffy, with just the right balance of vegetables and proteins, making it a must-try dish. The portion sizes are generous, and the atmosphere complements the delightful food. Highly recommend for anyone craving a tasty and satisfying meal!" },
+    { name: "Shanbagam T.", stars: 5, date: "2 years ago", tags: ["Dine in", "Dinner", "Local Guide"],
+      text: "We had a great time. Authentic taste has been brought out by every dish served here. The atmosphere is also amazingly done with aesthetic light sense. Both veg and non veg were excellently prepared. We are glad that we visited them." },
+    { name: "Vipin V.", stars: 5, date: "3 years ago", tags: ["Party order", "Local Guide"],
+      text: "Its a great experience. Amazing food and service. Price is very affordable. We ordered biriyani, chichen starters and veg fried rice with paneer butter masala for 30 persons and packed in hot pack given to us. Staff are extremely good and i recommend for any party orders..tq" }
+  ];
+
+  const grid = document.getElementById("grid");
+  for (const r of REVIEWS) {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const stars = document.createElement("div");
+    stars.className = "stars";
+    stars.setAttribute("role", "img");
+    stars.setAttribute("aria-label", r.stars + " out of 5 stars");
+    stars.textContent = "\u2605".repeat(r.stars);
+    card.appendChild(stars);
+
+    const q = document.createElement("blockquote");
+    q.textContent = r.text;
+    card.appendChild(q);
+
+    const who = document.createElement("div");
+    who.className = "who";
+    const b = document.createElement("b");
+    b.textContent = r.name;
+    who.appendChild(b);
+    who.appendChild(document.createTextNode(" \u00B7 " + r.date + " \u00B7 Google review"));
+    card.appendChild(who);
+
+    if (r.tags && r.tags.length) {
+      const tags = document.createElement("div");
+      tags.className = "tags";
+      for (const t of r.tags) {
+        const chip = document.createElement("span");
+        chip.className = "tag";
+        chip.textContent = t;
+        tags.appendChild(chip);
+      }
+      card.appendChild(tags);
+    }
+    grid.appendChild(card);
+  }
+</script>
+</body>
+</html>
