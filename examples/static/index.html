@@ -42,6 +42,9 @@
   blockquote::after  { content: "\201D"; }
   .who { margin-top: 18px; font-size: 14px; color: var(--muted); }
   .who b { color: var(--ink); }
+  /* Person icon before the name: male, female or neutral (set by `gender` in REVIEWS). */
+  .ava { display: inline-block; width: 28px; height: 28px; vertical-align: middle; margin-right: 8px; }
+  .ava svg { display: block; width: 100%; height: 100%; }
   .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
   .tag {
     padding: 3px 12px; border-radius: 999px; font-size: 12.5px;
@@ -72,19 +75,28 @@
   // Review text is copied word for word from reviews.json (Google reviews).
   // Surrounding quotation marks are added by CSS, so they are not part of the text below.
   const REVIEWS = [
-    { name: "Olga S.", stars: 5, date: "2 months ago", tags: ["Local Guide"],
+    { name: "Olga S.", gender: "", stars: 5, date: "2 months ago", tags: ["Local Guide"],
       text: "Ambience feels calm and warm. Food tastes good. We order parotta,PBM, shawarma, lappa. Everything tasted good" },
-    { name: "Golden B.", stars: 5, date: "Edited 6 months ago", tags: ["Dinner", "Local Guide"],
+    { name: "Golden B.", gender: "", stars: 5, date: "Edited 6 months ago", tags: ["Dinner", "Local Guide"],
       text: "Revisited this restaurant after a long gap of around 4 years. Enjoyed an excellent dinner with family. Food quality remains great. Servicing was very pleasing. Overall experience is memorable. Keep it up Seasons." },
-    { name: "Logeswaran T.", stars: 5, date: "a year ago", tags: ["Local Guide"],
+    { name: "Logeswaran T.", gender: "", stars: 5, date: "a year ago", tags: ["Local Guide"],
       text: "Fantastic dining experience! The food at this restaurant is always fresh, flavorful, and beautifully presented. The menu offers a great variety, from classic dishes to unique specialties. Service is attentive, and the atmosphere is warm and inviting. Highly recommend for anyone craving authentic multi cuisine!" },
-    { name: "Prathmesh B.", stars: 5, date: "2 years ago", tags: ["Dine in", "Lunch"],
+    { name: "Prathmesh B.", gender: "", stars: 5, date: "2 years ago", tags: ["Dine in", "Lunch"],
       text: "The fried rice at this restaurant is absolutely delicious! Every bite is bursting with flavor, perfectly seasoned, and cooked to perfection. The rice is fluffy, with just the right balance of vegetables and proteins, making it a must-try dish. The portion sizes are generous, and the atmosphere complements the delightful food. Highly recommend for anyone craving a tasty and satisfying meal!" },
-    { name: "Shanbagam T.", stars: 5, date: "2 years ago", tags: ["Dine in", "Dinner", "Local Guide"],
+    { name: "Shanbagam T.", gender: "", stars: 5, date: "2 years ago", tags: ["Dine in", "Dinner", "Local Guide"],
       text: "We had a great time. Authentic taste has been brought out by every dish served here. The atmosphere is also amazingly done with aesthetic light sense. Both veg and non veg were excellently prepared. We are glad that we visited them." },
-    { name: "Vipin V.", stars: 5, date: "3 years ago", tags: ["Party order", "Local Guide"],
+    { name: "Vipin V.", gender: "", stars: 5, date: "3 years ago", tags: ["Party order", "Local Guide"],
       text: "Its a great experience. Amazing food and service. Price is very affordable. We ordered biriyani, chichen starters and veg fried rice with paneer butter masala for 30 persons and packed in hot pack given to us. Staff are extremely good and i recommend for any party orders..tq" }
   ];
+
+  // Person icons (constant SVG strings). `gender` above picks one:
+  // "male", "female", or anything else / empty for the neutral icon.
+  // Never guess gender from a name: use what the reviewer stated, or what you know.
+  const AVATARS = {
+    male: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#dbe9fb"/><circle cx="16" cy="12.5" r="5" fill="#3b6ea8"/><path d="M6 27c1-5.5 5-8 10-8s9 2.5 10 8a16 16 0 0 1-20 0z" fill="#3b6ea8"/></svg>',
+    female: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#fbe0ec"/><path d="M9.5 13.5C9.5 8 12.3 5.5 16 5.5s6.5 2.5 6.5 8V21c-1 1-2.5 1.5-3 1.5h-7c-.5 0-2-.5-3-1.5z" fill="#8a2d5f"/><circle cx="16" cy="13" r="4.6" fill="#c95b93"/><path d="M6 27c1-5.5 5-7.5 10-7.5s9 2 10 7.5a16 16 0 0 1-20 0z" fill="#c95b93"/></svg>',
+    neutral: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#e6e6e6"/><circle cx="16" cy="12.5" r="5" fill="#8a8a8a"/><path d="M6 27c1-5.5 5-8 10-8s9 2.5 10 8a16 16 0 0 1-20 0z" fill="#8a8a8a"/></svg>'
+  };
 
   const grid = document.getElementById("grid");
   for (const r of REVIEWS) {
@@ -104,6 +116,11 @@
 
     const who = document.createElement("div");
     who.className = "who";
+    const ava = document.createElement("span");
+    ava.className = "ava";
+    ava.setAttribute("aria-hidden", "true");
+    ava.innerHTML = AVATARS[r.gender] || AVATARS.neutral;
+    who.appendChild(ava);
     const b = document.createElement("b");
     b.textContent = r.name;
     who.appendChild(b);

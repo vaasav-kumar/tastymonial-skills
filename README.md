@@ -27,6 +27,8 @@ When you invoke the skill, it asks these in order:
 3. **Count (static only).** 3 to 10 testimonials, default 6. Video uses 8.
 4. **Thumbnails (video only).** Show business photos and the logo in the phone header, or skip them.
 
+After it picks the reviews, it shows the list and asks you to confirm or swap them. In the same check it asks which **gender icon** each reviewer gets: male, female, or neutral.
+
 Reviewer names default to first name plus last initial, for example "Jane D.".
 
 ## How it works
@@ -34,8 +36,9 @@ Reviewer names default to first name plus last initial, for example "Jane D.".
 1. Opens the profile in the browser pane and reads the review list. It sorts by "Highest rating" and stops as soon as it has 10 eligible reviews. It never loads the whole list.
 2. Drops reviews that are under 4 stars, very short, contain contact details, or make health, legal, financial or guaranteed-result claims. Those are flagged for you, not published.
 3. Scores the rest (stars, concrete results, emotion, specific service, recommendation, length) and takes the top N.
-4. Adds tags only when the review or profile states them: service, city, gender, date. Gender is never guessed from a name.
-5. Builds the output in `tastymonials-output/` in your current folder.
+4. Adds tags to every card, in both static and video: the service, dish or visit type the review names, the city if stated, and "Local Guide" when Google shows it. It never invents a tag.
+5. Puts a small person icon (male, female or neutral) before each reviewer's name, on every card in both outputs. Gender is never guessed from a name, photo or pronoun. The icon is male or female only when the reviewer stated it or you told the skill. Otherwise it is neutral.
+6. Builds the output in `tastymonials-output/` in your current folder.
 
 ## Install
 
@@ -51,7 +54,7 @@ Then run `/tastymonials` and paste a Google Business Profile link.
 
 Each example opens straight from disk. There is nothing to install or build.
 
-**Static.** Open `examples/static/index.html`. To change the reviews, edit the `REVIEWS` list near the bottom of the file. `reviews.json` holds the same data for use in a CMS or other code.
+**Static.** Open `examples/static/index.html`. To change the reviews, edit the `REVIEWS` list near the bottom of the file. Set `gender` to `"male"` or `"female"` to change the icon before a name. `reviews.json` holds the same data for use in a CMS or other code.
 
 **Video (both types).** Open `mockup.html`. Everything it shows comes from `reviews-data.js` in the same folder:
 
@@ -59,7 +62,8 @@ Each example opens straight from disk. There is nothing to install or build.
 | --- | --- |
 | `title`, `rating`, `sourceLabel` | Header text. The rating is typed in by hand, so update it yourself |
 | `secondsPerReview` | Scroll speed. Bigger is slower. Loop length is reviews x this number |
-| `reviews` | Each has `name`, `stars`, `date`, `tags`, `text`. At most 10 are shown |
+| `reviews` | Each has `name`, `gender`, `stars`, `date`, `tags`, `text`. At most 10 are shown |
+| `gender` (per review) | `"male"`, `"female"` or `""` for the neutral icon before the name |
 | `logo`, `photos` | Optional image links for the header. Leave them out for no thumbnails |
 
 The phone scales to fit any window.

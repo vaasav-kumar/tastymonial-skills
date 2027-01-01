@@ -54,17 +54,27 @@ Selection:
 - Avoid near-duplicates. Spread picks across different services and staff if the reviews allow it.
 - If fewer than N pass, show fewer and tell the user. Do not pad with weak reviews.
 
-Show the user the selected list (author, stars, first 15 words) and ask them to confirm or swap picks before building. This is a quick check, not a new intake.
+Show the user the selected list (author, stars, first 15 words) and ask them to confirm or swap picks before building. In the same check, ask them to set a gender icon for each selected reviewer (see Step 3). This is a quick check, not a new intake.
 
-## Step 3: Tags (only when stated)
+## Step 3: Tags and gender icon
 
-Add tags only when the information is present in the review text or the reviewer's visible profile:
-- **Gender:** only when the reviewer describes themselves explicitly (for example "as a mother of two"). Never infer gender from a name or from pronouns used about someone else. If unclear, omit it.
+### Tags (static and video)
+
+Tags are shown on every card in both outputs, static and video. Build them only from what is present in the review text or the reviewer's visible profile:
+- **Service or topic:** what the review names, such as a service ("SSD upgrade", "Panchakarma"), a visit type ("Dine in", "Dinner") or an order type ("Party order"). Give each card at least one tag whenever the review names something like this.
 - **City:** from the reviewer's visible location or a place they name in the review.
-- **Service:** from the service the review mentions.
-- **Date:** the review's relative or absolute date.
+- **Badge:** "Local Guide" when Google shows it on the reviewer's profile.
+- **Date:** shown in the attribution line, not as a chip.
 
-A review with no tags is fine. Never invent a tag to fill a slot.
+Leave a card with no tags only when the review names nothing. Never invent a tag to fill a slot. Gender is not a tag: it is shown as the icon below.
+
+### Gender icon (static and video)
+
+Every card shows a small person icon before the reviewer's name: a male icon, a female icon, or a neutral icon. It is set by a `gender` field on each review (`"male"`, `"female"`, or `""` for neutral).
+
+- Never infer gender from a name, profile photo, or pronouns used about someone else. Guessing misgenders real people.
+- Set `"male"` or `"female"` only when the reviewer states it about themselves (for example "as a mother of two") or the user tells you.
+- Ask the user once, during the Step 2 check, with the selected reviewers listed by display name: "Which icon should each reviewer get: male, female, or neutral?" If they skip it or do not answer, use neutral for everyone.
 
 ## Step 4: Build the output
 
@@ -75,8 +85,8 @@ Write everything into `tastymonials-output/` in the current project folder. Do n
 - `index.html`: one self-contained file with inline CSS. No external scripts.
   - Responsive card grid (1 column on mobile, 2 to 3 on desktop).
   - Stars rendered as ★ characters, with `aria-label="5 out of 5 stars"`.
-  - Review text in quotes, then attribution: "Jane D., Austin • Google review".
-  - Tag chips for any tags present.
+  - Review text in quotes, then attribution: person icon, then "Jane D. · 3 months ago · Google review". The icon is an inline SVG (male, female or neutral, picked by `gender`), with `aria-hidden="true"`.
+  - Tag chips from Step 3 on every card that has tags.
   - A "Read all reviews on Google" link to the profile URL.
   - A plain heading such as "What our customers say". Do not add Review or AggregateRating schema markup. Google does not allow self-serving review markup for the business's own site.
 - `reviews.json`: the selected reviews, for reuse in the website's CMS or code.
@@ -88,7 +98,7 @@ Open the page in the browser preview to check it on desktop and mobile widths.
 Deliver an HTML template that plays in the browser. Do not record or export a video file, and do not install Playwright or ffmpeg. If the user wants a video file, they can screen-record the page themselves.
 
 - `reviews-data.js`: the only file the user edits. It sets `window.TASTYMONIALS = { title, logo, photos, rating, sourceLabel, secondsPerReview, reviews }`.
-  - Each review has `name`, `stars`, `date`, `tags`, and `text` (word for word).
+  - Each review has `name`, `gender`, `stars`, `date`, `tags`, and `text` (word for word).
   - Start the file with a comment that explains how to swap reviews and change the speed.
   - Do not store a total review count. It goes stale because reviews are not fetched live. If a `rating` is shown, tell the user it is typed in by hand.
 - `mockup.html`: loads `reviews-data.js` with a relative `<script src>` (works when opened from disk) and renders everything from it.
@@ -96,7 +106,7 @@ Deliver an HTML template that plays in the browser. Do not record or export a vi
   - Inside the screen, a fixed header and a review list that scrolls upward slowly using CSS `@keyframes` with `translateY(0)` to `translateY(-50%)`, `linear`, `infinite`.
   - Build the list twice so the loop is seamless. The two halves must be the same height, with the same margin on every card.
   - Use at most 10 reviews (`slice(0, 10)`). Animation duration = reviews x `secondsPerReview` (default 12 seconds each). Slow is the goal.
-  - Each card: stars, quoted review, attribution ("Jane D. · 3 months ago · Google review"), and tag chips if present.
+  - Each card: stars, quoted review, attribution with the person icon before the name (male, female or neutral, picked by `gender`; "Jane D. · 3 months ago · Google review"), and the tag chips from Step 3. Tags are required on video cards just as on static ones.
   - Plain, brand-neutral background. Match the business's colors only if the user gives them.
 - Thumbnails, only if the user said yes in Step 0:
   1. On the profile panel, click "See photos" (read-only). Never click "Add photos".
@@ -111,7 +121,8 @@ Deliver an HTML template that plays in the browser. Do not record or export a vi
 
 - Every review text in the output matches `raw-reviews.json` exactly (except any trims the user approved).
 - Every star count matches the source.
-- No tags appear that are not in the source. Spot-check gender tags especially.
+- No tags appear that are not in the source, and every card whose review names a service or topic has at least one tag (video as well as static).
+- Every card shows a person icon before the name, and each icon matches the `gender` the user confirmed (neutral when they did not).
 - No contact details or personal data appear in the output.
 - Static: the page renders at mobile and desktop widths with no horizontal scroll.
 - Video: the page shows two copies of every card, the animation duration is set, the stage fits the window, and the loop has no visible jump at the seam. If thumbnails were chosen, check that each image and the logo actually loaded (`naturalWidth` above 0).
@@ -126,7 +137,7 @@ Deliver an HTML template that plays in the browser. Do not record or export a vi
 - Use only real reviews from the user's profile or paste. Never invent, edit meaning, merge, or translate reviews silently.
 - Keep attribution and the link back to the Google profile on every testimonial.
 - Default to first name plus last initial. Ask before showing more.
-- Do not infer gender, ethnicity, or other personal traits from names or photos.
+- Do not infer gender, ethnicity, or other personal traits from names or photos. The gender icon follows this rule: male or female only when the reviewer stated it or the user told you, otherwise neutral.
 - Do not bypass Google's access controls or scrape at volume.
 - Show business photos only if the user said yes. Never show reviewers' profile photos, and never click anything that posts to Google.
 - Keep all outputs in `tastymonials-output/` so they are easy to review and delete.

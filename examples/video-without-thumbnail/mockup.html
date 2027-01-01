@@ -84,6 +84,9 @@
   .quote { margin: 20px 0 0; font-size: 30px; line-height: 1.42; color: #1f2a1f; }
   .meta { margin-top: 22px; font-size: 26px; color: #5d6b5d; }
   .meta b { color: #2d3b2d; }
+  /* Person icon before the name: male, female or neutral (set by `gender` in reviews-data.js). */
+  .ava { display: inline-block; width: 40px; height: 40px; vertical-align: middle; margin-right: 12px; }
+  .ava svg { display: block; width: 100%; height: 100%; }
   .tags { margin-top: 16px; }
   .tag {
     display: inline-block; margin: 0 10px 10px 0; padding: 6px 18px;
@@ -127,6 +130,14 @@
 
     const source = cfg.sourceLabel || "Google review";
 
+    // Person icons (constant SVG strings). `gender` in reviews-data.js picks one:
+    // "male", "female", or anything else / empty for the neutral icon.
+    const AVATARS = {
+      male: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#dbe9fb"/><circle cx="16" cy="12.5" r="5" fill="#3b6ea8"/><path d="M6 27c1-5.5 5-8 10-8s9 2.5 10 8a16 16 0 0 1-20 0z" fill="#3b6ea8"/></svg>',
+      female: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#fbe0ec"/><path d="M9.5 13.5C9.5 8 12.3 5.5 16 5.5s6.5 2.5 6.5 8V21c-1 1-2.5 1.5-3 1.5h-7c-.5 0-2-.5-3-1.5z" fill="#8a2d5f"/><circle cx="16" cy="13" r="4.6" fill="#c95b93"/><path d="M6 27c1-5.5 5-7.5 10-7.5s9 2 10 7.5a16 16 0 0 1-20 0z" fill="#c95b93"/></svg>',
+      neutral: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#e6e6e6"/><circle cx="16" cy="12.5" r="5" fill="#8a8a8a"/><path d="M6 27c1-5.5 5-8 10-8s9 2.5 10 8a16 16 0 0 1-20 0z" fill="#8a8a8a"/></svg>'
+    };
+
     // Header images (linked, not copied). Any image that fails to load is hidden.
     const photosEl = document.getElementById("photos");
     for (const url of (cfg.photos || [])) {
@@ -164,6 +175,11 @@
 
         const meta = document.createElement("div");
         meta.className = "meta";
+        const ava = document.createElement("span");
+        ava.className = "ava";
+        ava.setAttribute("aria-hidden", "true");
+        ava.innerHTML = AVATARS[r.gender] || AVATARS.neutral;
+        meta.appendChild(ava);
         const b = document.createElement("b");
         b.textContent = r.name;
         meta.appendChild(b);

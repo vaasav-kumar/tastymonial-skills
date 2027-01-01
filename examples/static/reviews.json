@@ -2,17 +2,17 @@
   "business": "Seasons Dine In - A multi-cuisine restaurant.",
   "source_url": "https://share.google/238nflHTNINQ6kD1e",
   "reviews": [
-    { "name": "Olga S.", "stars": 5, "date": "2 months ago", "tags": ["Local Guide"],
+    { "name": "Olga S.", "gender": "", "stars": 5, "date": "2 months ago", "tags": ["Local Guide"],
       "text": "Ambience feels calm and warm. Food tastes good. We order parotta,PBM, shawarma, lappa. Everything tasted good" },
-    { "name": "Golden B.", "stars": 5, "date": "Edited 6 months ago", "tags": ["Dinner", "Local Guide"],
+    { "name": "Golden B.", "gender": "", "stars": 5, "date": "Edited 6 months ago", "tags": ["Dinner", "Local Guide"],
       "text": "Revisited this restaurant after a long gap of around 4 years. Enjoyed an excellent dinner with family. Food quality remains great. Servicing was very pleasing. Overall experience is memorable. Keep it up Seasons." },
-    { "name": "Logeswaran T.", "stars": 5, "date": "a year ago", "tags": ["Local Guide"],
+    { "name": "Logeswaran T.", "gender": "", "stars": 5, "date": "a year ago", "tags": ["Local Guide"],
       "text": "Fantastic dining experience! The food at this restaurant is always fresh, flavorful, and beautifully presented. The menu offers a great variety, from classic dishes to unique specialties. Service is attentive, and the atmosphere is warm and inviting. Highly recommend for anyone craving authentic multi cuisine!" },
-    { "name": "Prathmesh B.", "stars": 5, "date": "2 years ago", "tags": ["Dine in", "Lunch"],
+    { "name": "Prathmesh B.", "gender": "", "stars": 5, "date": "2 years ago", "tags": ["Dine in", "Lunch"],
       "text": "The fried rice at this restaurant is absolutely delicious! Every bite is bursting with flavor, perfectly seasoned, and cooked to perfection. The rice is fluffy, with just the right balance of vegetables and proteins, making it a must-try dish. The portion sizes are generous, and the atmosphere complements the delightful food. Highly recommend for anyone craving a tasty and satisfying meal!" },
-    { "name": "Shanbagam T.", "stars": 5, "date": "2 years ago", "tags": ["Dine in", "Dinner", "Local Guide"],
+    { "name": "Shanbagam T.", "gender": "", "stars": 5, "date": "2 years ago", "tags": ["Dine in", "Dinner", "Local Guide"],
       "text": "We had a great time. Authentic taste has been brought out by every dish served here. The atmosphere is also amazingly done with aesthetic light sense. Both veg and non veg were excellently prepared. We are glad that we visited them." },
-    { "name": "Vipin V.", "stars": 5, "date": "3 years ago", "tags": ["Party order", "Local Guide"],
+    { "name": "Vipin V.", "gender": "", "stars": 5, "date": "3 years ago", "tags": ["Party order", "Local Guide"],
       "text": "Its a great experience. Amazing food and service. Price is very affordable. We ordered biriyani, chichen starters and veg fried rice with paneer butter masala for 30 persons and packed in hot pack given to us. Staff are extremely good and i recommend for any party orders..tq" }
   ]
 }
