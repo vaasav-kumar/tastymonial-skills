@@ -25,19 +25,19 @@ window.TASTYMONIALS = {
   reviews: [
     { name: "N S K.", gender: "", stars: 5, date: "3 months ago", tags: ["Panchakarma"],
       text: "I had panchakarma therapy at HARSHA VEDIC AYURVEDA CLINIC AND WELLNESS CENTER. Dr Harsita madam guided me on prakriti assessment, lifestyle guidance, yoga, meditation and Diet guidance. Small clinic but well organised. Therapist is also very Good. Overall Very Good. Must visit for therapy and consultation." },
-    { name: "Anish N.", gender: "", stars: 5, date: "3 months ago", tags: ["Consultation"],
+    { name: "Anish N.", gender: "male", stars: 5, date: "3 months ago", tags: ["Consultation"],
       text: "Excellent consultation and very good service at Harsha Vedic Ayurveda Clinic & Wellness Center. The clinic is clean, peaceful, and very well maintained. Overall, a very pleasant experience. Highly recommended!" },
-    { name: "Gautam G.", gender: "", stars: 5, date: "3 months ago", tags: ["Consultation"],
+    { name: "Gautam G.", gender: "male", stars: 5, date: "3 months ago", tags: ["Consultation"],
       text: "Very good Ayurvedic clinic with a calm and pleasant atmosphere. Dr. Harsita explained everything clearly and made the consultation very comfortable." },
-    { name: "Vinotha M.", gender: "", stars: 5, date: "4 months ago", tags: ["Pharmacy"],
+    { name: "Vinotha M.", gender: "female", stars: 5, date: "4 months ago", tags: ["Pharmacy"],
       text: "Exceptional doctor. Visited harsha vedic pharmacy nd had a very good experience. The medicines were well explained, the services was quick nd friendly and Dr Harsita was very helpful in explaining each medicine." },
-    { name: "Praveen K.", gender: "", stars: 5, date: "2 days ago", tags: ["Consultation"],
+    { name: "Praveen K.", gender: "male", stars: 5, date: "2 days ago", tags: ["Consultation"],
       text: "Excellent experience! The doctor is friendly, knowledgeable and explains everything clearly. Very good care and a holistic approach to health. Highly recommend this Ayurveda clinic👍👍" },
-    { name: "Gowsalya D.", gender: "", stars: 5, date: "a month ago", tags: ["Panchakarma", "Pharmacy"],
+    { name: "Gowsalya D.", gender: "female", stars: 5, date: "a month ago", tags: ["Panchakarma", "Pharmacy"],
       text: "Excellent place to have panchakarma treatment. They have Consultation, Pharmacy and Treatment all together at one place. Thankyou Dr Harsita." },
-    { name: "Roshan K.", gender: "", stars: 5, date: "3 weeks ago", tags: ["Abhyanga"],
+    { name: "Roshan K.", gender: "male", stars: 5, date: "3 weeks ago", tags: ["Abhyanga"],
       text: "Had a wonderful Abhyanga experience at Harsha Vedic. The therapy was done carefully and the overall environment was very comfortable." },
-    { name: "Aravind R.", gender: "", stars: 5, date: "3 months ago", tags: ["Consultation", "Pharmacy"],
+    { name: "Aravind R.", gender: "male", stars: 5, date: "3 months ago", tags: ["Consultation", "Pharmacy"],
       text: "Had my consultation and therapy at Harsha Vedic and also got the prescribed medicines from their pharmacy. Very convenient and well organized." }
   ]
 };
